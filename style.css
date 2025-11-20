@@ -1,0 +1,358 @@
+/* ========================================================================= */
+/* 1. VARIÁVEIS E GERAL */
+/* ========================================================================= */
+
+:root {
+    /* Cores de Destaque */
+    --primary-blue: #0056b3; /* Azul Royal (Principal) */
+    --dark-blue: #003366;    /* Azul Marinho (Textos, Títulos, Hover) */
+    --background-color: #ffffff; /* Fundo Branco Puro (Para Hero) */
+    --secondary-bg: #f4f7fa; /* Fundo Secundário muito claro (Para Seções) */
+    --text-color: #333;      /* Texto principal */
+    
+    /* Tipografia */
+    --font-body: 'Poppins', sans-serif;
+    --font-accent: 'Playfair Display', serif; /* Fonte Elegante para Destaque */
+    
+    --transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    /* Fundo padrão é o branco. A cor secundária é definida nas seções */
+    background-color: var(--background-color); 
+    color: var(--text-color);
+    line-height: 1.7;
+    scroll-behavior: smooth;
+}
+
+h2, h3 {
+    margin: 0;
+    color: var(--dark-blue);
+}
+
+a {
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+/* ========================================================================= */
+/* 2. NAVBAR - Espaçamento Corrigido */
+/* ========================================================================= */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    /* Aumentando o padding lateral para garantir espaço para o último item */
+    padding: 15px 60px; 
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    z-index: 1000;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--primary-blue);
+}
+
+.navbar nav a {
+    /* Aumentando o espaço entre os links */
+    margin-left: 35px; 
+    color: var(--text-color);
+    font-weight: 500;
+    padding: 5px 0;
+}
+
+.navbar nav a:hover {
+    color: var(--primary-blue);
+    border-bottom: 2px solid var(--primary-blue);
+}
+
+/* ========================================================================= */
+/* 3. HERO - CURVA/ONDA AZUL NO FINAL (CORRIGIDO) */
+/* ========================================================================= */
+
+.hero {
+    /* MANTIDO O VALOR ORIGINAL: Retorna à centralização vertical padrão */
+    padding-top: 150px; 
+    
+    /* Aumentamos um pouco o mínimo de altura para acomodar tudo */
+    min-height: 95vh; 
+    background: var(--background-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Centraliza o conteúdo verticalmente */
+    text-align: center;
+    
+    position: relative; 
+    overflow: hidden; 
+    
+    /* CORREÇÃO: Adicionamos um padding inferior para dar espaço ao botão, antes da onda */
+    padding-bottom: 50px; 
+}
+
+/* ONDA INFERIOR EM AZUL ROYAL */
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 150px; 
+    
+    background-color: var(--primary-blue); 
+    
+    border-top-left-radius: 80% 80px; 
+    border-top-right-radius: 80% 80px; 
+    
+    z-index: 10; 
+}
+
+/* ========================================================================= */
+/* ATUALIZADO: DESTAQUE APENAS VISUAL DO NOME */
+/* ========================================================================= */
+
+.hero-title {
+    /* Removido o transform e margem negativa para manter a centralização */
+    
+    /* Destaque Visual */
+    font-size: 3.5em; 
+    font-weight: 700; 
+    
+    /* Ajustes de Cor e Fonte */
+    color: var(--dark-blue); 
+    font-family: var(--font-accent); 
+    
+    /* Pequena margem para separar do subtítulo */
+    margin-bottom: 10px; 
+}
+
+
+/* ========================================================================= */
+/* 4. SEÇÕES E TÍTULOS (Ajuste para sobrepor a onda) */
+/* ========================================================================= */
+
+/* SOBRE MIM - Ajuste de sobreposição da onda (CORRIGIDO) */
+#sobre {
+    background-color: var(--secondary-bg);
+    
+    /* MANTIDO O VALOR ORIGINAL: Puxa a seção para cima para encaixar na onda */
+    margin-top: -100px; 
+    
+    /* Mantivemos o padding-top alto para que o conteúdo não seja cortado pela onda */
+    padding-top: 150px; 
+    
+    position: relative;
+    z-index: 20; 
+}
+
+/* Botões */
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 30px;
+    background: var(--primary-blue);
+    color: white;
+    border-radius: 6px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 15px rgba(0, 86, 179, 0.3);
+    transition: all var(--transition);
+}
+
+.btn:hover {
+    background: var(--dark-blue);
+    box-shadow: 0 8px 20px rgba(0, 51, 102, 0.5);
+    transform: translateY(-2px);
+}
+
+/* ========================================================================= */
+/* 4. SEÇÕES E TÍTULOS */
+/* ========================================================================= */
+
+.container {
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.title {
+    font-size: 30px;
+    margin-bottom: 40px;
+    border-left: 6px solid var(--primary-blue);
+    padding-left: 15px;
+    font-weight: 700;
+    color: var(--dark-blue);
+}
+
+/* ========================================================================= */
+/* 5. SKILLS - Barras de Progresso */
+/* ========================================================================= */
+
+.skills-grid {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.skill p {
+    font-weight: 500;
+    color: var(--dark-blue);
+}
+
+.bar {
+    width: 100%;
+    background: #e9ecef;
+    height: 12px;
+    border-radius: 6px;
+}
+
+.bar span {
+    display: block;
+    height: 100%;
+    background: var(--primary-blue); /* Azul Royal */
+    border-radius: 6px;
+    animation: grow 1.5s ease;
+}
+
+@keyframes grow {
+    from { width: 0; }
+}
+
+/* ========================================================================= */
+/* 6. PROJETOS - Cards Elaborados (Caixinhas) */
+/* ========================================================================= */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 35px;
+}
+
+.project-card {
+    background: var(--background-color);
+    border-radius: 10px;
+    padding: 0;
+    overflow: hidden;
+    
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+    border-top: 5px solid var(--primary-blue); /* Linha de destaque azul */
+    
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.project-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.project-card .card-content {
+    padding: 20px; /* Padding interno para o texto */
+}
+
+.project-card h3 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    color: var(--dark-blue);
+}
+
+.project-card p {
+    margin-bottom: 15px;
+    font-size: 0.95em;
+    color: #555;
+}
+
+.btn-small {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 15px;
+    background: var(--primary-blue);
+    color: white;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.btn-small:hover {
+    background: var(--dark-blue);
+}
+
+/* ========================================================================= */
+/* 7. CONTATO E RODAPÉ */
+/* ========================================================================= */
+
+.email {
+    color: var(--primary-blue);
+    font-weight: 600;
+}
+
+/* Adicionando um Rodapé Simples e Classudo */
+footer {
+    background-color: var(--dark-blue);
+    color: #ccc;
+    padding: 30px 0;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+footer i {
+    color: var(--primary-blue);
+    margin: 0 5px;
+}
+
+/* ========================================================================= */
+/* 8. RESPONSIVIDADE (Ajustes para Mobile) */
+/* ========================================================================= */
+
+@media (max-width: 900px) {
+    /* Ajuste do padding lateral da navbar em telas menores */
+    .navbar {
+        padding: 15px 20px;
+    }
+    
+    .navbar nav a {
+        margin-left: 15px;
+    }
+
+    .container {
+        padding: 60px 20px;
+    }
+
+    .hero h2 {
+        font-size: 2.5em;
+    }
+
+    .hero span {
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar nav {
+        display: none; /* Esconde a navegação para mobile */
+    }
+
+    .title {
+        font-size: 24px;
+    }
+}
